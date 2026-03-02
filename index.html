@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Boutique Pay | Digital Wallet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="wallet-header">
+            <div class="user-info">
+    <span id="welcome-name">Hello, User</span>
+    <div>
+        <button class="theme-switch" onclick="toggleTheme()">
+            <i id="theme-icon" class="ph ph-moon"></i>
+        </button>
+        <i class="ph ph-bell" style="margin-left: 10px;"></i>
+    </div>
+            </div>
+            <div class="balance-card">
+                <p>Available Balance</p>
+                <i class="ph ph-eye" id="toggle-eye" onclick="toggleBalance()"></i>
+                <h1 id="balance-display">₦50000.00</h1>
+                <button class="add-money-btn" onclick="openAddMoneyMenu()">Add Money</button>
+            </div>
+        </header>
+
+        <section class="services">
+    <div class="service-item" onclick="handleButtonClick('transfer')" style="cursor: pointer;">
+        <div class="icon-box green"><i class="ph ph-phone"></i></div>
+        <span>Transfer</span>
+    </div>
+
+    <div class="service-item" onclick="handleButtonClick('airtime')" style="cursor: pointer;">
+        <div class="icon-box blue"><i class="ph ph-paper-plane-tilt"></i></div>
+        <span>Airtime</span>
+    </div>
+
+    <div class="service-item" onclick="handleButtonClick('electricity')" style="cursor: pointer;">
+        <div class="icon-box blue"><i class="ph ph-paper-plane-tilt"></i></div>
+        <span>Electricity</span>
+    </div>
+
+    <div class="service-item" onclick="handleButtonClick('tv')" style="cursor: pointer;">
+        <div class="icon-box blue"><i class="ph ph-paper-plane-tilt"></i></div>
+        <span>TV subscription</span>
+    </div>
+
+</section>
+
+        <section class="history">
+            <h3>Recent Transactions</h3>
+            <div id="transaction-list">
+                </div>
+        </section>
+    </div>
+
+    <!-- <div id="transferModal" class="modal">
+        <div class="modal-content">
+            <h2>Send Money</h2>
+            <input type="text" id="destPhone" placeholder="Recipient Phone Number">
+            <input type="number" id="amount" placeholder="Amount (₦)">
+            <button class="confirm-btn" onclick="executeTransfer()">Confirm Transfer</button>
+            <button class="cancel-btn" onclick="hideTransferModal()">Cancel</button>
+        </div>
+    </div> -->
+    
+
+    <script src="script.js"></script>
+
+    <div id="actionModal" class="modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; z-index:1000;">
+    <div class="modal-content" style="background:#121212; padding:30px; border-radius:20px; width:90%; max-width:400px; border:1px solid #333; text-align:center;">
+        <h2 id="modalTitle" style="color:#007AFF; margin-bottom:20px;">Transaction</h2>
+        <div id="modalBody"></div> 
+        <button class="confirm-btn" onclick="startLoading()" style="width:100%; background:#007AFF; color:white; border:none; padding:15px; border-radius:10px; margin-top:20px; font-weight:bold;">Confirm</button>
+        <button class="cancel-btn" onclick="closeModal()" style="background:none; border:none; color:#A0A0A0; margin-top:15px; cursor:pointer;">Cancel</button>
+    </div>
+</div>
+</body>
+</html>

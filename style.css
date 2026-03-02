@@ -1,0 +1,274 @@
+:root {
+    --primary-blue: #007AFF;    /* Electric Blue */
+    --accent-blue: #0051FF;     /* Deep Blue */
+    --bg-black: #050505;        /* Near Black */
+    --card-black: #121212;      /* Lighter Black for cards */
+    --pure-white: #FFFFFF;
+    --off-white: #F0F2F5;
+    --text-gray: #A0A0A0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--pure-white);
+    display: flex;
+    justify-content: center;
+}
+
+/* Container for Mobile View */
+.app-container {
+    width: 100%;
+    max-width: 430px; /* iPhone 15 Pro Max width */
+    min-height: 100vh;
+    background-color: var(--bg-black);
+    padding: 20px;
+}
+
+/* Header & Balance Section */
+.wallet-header {
+    padding: 20px 0;
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.user-info span {
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+.balance-card {
+    background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 122, 255, 0.3);
+}
+
+.balance-card p {
+    font-size: 13px;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.balance-card h1 {
+    font-size: 36px;
+    margin: 10px 0 20px 0;
+    font-weight: 700;
+}
+
+.add-money {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--pure-white);
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-money:hover {
+    background: var(--pure-white);
+    color: var(--primary-blue);
+}
+
+/* Services Grid (OPay Style) */
+.services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.icon-box {
+    width: 60px;
+    height: 60px;
+    background-color: var(--card-black);
+    border: 1px solid #222;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: var(--primary-blue);
+    transition: 0.3s;
+}
+
+.service-item:hover .icon-box {
+    background-color: var(--primary-blue);
+    color: var(--pure-white);
+    transform: translateY(-5px);
+}
+
+.service-item span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-gray);
+}
+
+/* Transaction List */
+.history {
+    margin-top: 10px;
+}
+
+.history h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.transaction-item {
+    background-color: var(--card-black);
+    padding: 15px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.tx-info h4 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.tx-info p {
+    font-size: 12px;
+    color: var(--text-gray);
+}
+
+.tx-amount {
+    font-weight: 700;
+    color: var(--pure-white);
+}
+
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--card-black);
+    border: 1px solid #333;
+    padding: 40px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 380px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    padding: 15px;
+    margin: 10px 0;
+    color: white;
+    border-radius: 12px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary-blue);
+}
+
+.confirm-btn {
+    width: 100%;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--text-gray);
+    border: none;
+    margin-top: 15px;
+    cursor: pointer;
+}
+/* Color Variables */
+:root {
+    /* Dark Mode (Default) */
+    --bg-main: #050505;
+    --card-bg: #121212;
+    --text-main: #FFFFFF;
+    --text-dim: #A0A0A0;
+    --border: #222222;
+    --primary-blue: #007AFF;
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] {
+    --bg-main: #FFFFFF;
+    --card-bg: #F2F4F7;
+    --text-main: #000000;
+    --text-dim: #666666;
+    --border: #E5E7EB;
+    --primary-blue: #0051FF;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container { background-color: var(--bg-main); }
+
+.icon-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+}
+
+.transaction-item {
+    background-color: var(--card-bg);
+}
+
+.tx-info p { color: var(--text-dim); }
+
+/* Toggle Button Styling */
+.theme-switch {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}

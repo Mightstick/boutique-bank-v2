@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Pay | Secure Portal</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --bg: #0b0b0b;
+            --primary: #007AFF;
+            --text: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .auth-container { width: 100%; max-width: 400px; padding: 20px; }
+
+        .auth-card {
+            background: var(--primary);
+            padding: 40px 25px;
+            border-radius: 35px;
+            box-shadow: 0 25px 50px rgba(0, 122, 255, 0.3);
+            text-align: center;
+        }
+
+        .form-inner {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 25px 15px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            margin-top: 20px;
+        }
+
+        .input-group { position: relative; margin-bottom: 15px; }
+
+        .input-group i {
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: white; opacity: 0.8;
+        }
+
+        input {
+            width: 100%; padding: 16px 16px 16px 48px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px; color: white; outline: none;
+        }
+
+        .main-btn {
+            width: 100%; padding: 18px; background: white;
+            color: var(--primary); border: none; border-radius: 15px;
+            font-weight: 800; cursor: pointer; transition: 0.2s;
+        }
+
+        .toggle-btn { margin-top: 20px; font-size: 14px; color: rgba(255, 255, 255, 0.9); }
+        .toggle-btn span { font-weight: 800; text-decoration: underline; cursor: pointer; }
+
+        /* Initial state: Hide name field for Login */
+        #name-field { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2 id="title">Welcome Back</h2>
+            <p id="subtitle">Access your digital vault</p>
+
+            <div class="form-inner">
+                <div class="input-group" id="name-field">
+                    <i class="ph-bold ph-user"></i>
+                    <input type="text" id="fullname" placeholder="Full Name">
+                </div>
+
+                <div class="input-group">
+                    <i class="ph-bold ph-phone"></i>
+                    <input type="text" id="phone" placeholder="Phone Number">
+                </div>
+
+                <div class="input-group">
+                    <i class="ph-bold ph-lock-key"></i>
+                    <input type="password" id="pin" placeholder="4-Digit PIN">
+                </div>
+
+                <button class="main-btn" id="submit-btn" onclick="handleAuth()">Login</button>
+            </div>
+
+            <div class="toggle-btn">
+                <p id="toggle-text">New here? <span onclick="toggleAuth()">Create Account</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
